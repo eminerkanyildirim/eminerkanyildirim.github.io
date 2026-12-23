@@ -1,38 +1,47 @@
 /* =============================================================
-   style.css — Warm Bench direction
-   Light, approachable canvas grounded in the subject's world
-   (electronics): warm paper, clean white cards, a copper accent
-   the colour of a PCB trace. Subtle motion, technical structure
-   kept — but reading as confident, not gloomy.
+   style.css
+   Five-colour green palette, near-black to pale mist, in the family
+   of a circuit board's solder mask. Light theme sits on mist, dark
+   theme on near-black. Subtle motion, technical structure kept.
    ============================================================= */
 
 /* ---- Tokens ------------------------------------------------- */
 :root {
-  --bg:        #f7f5f0;  /* warm paper */
-  --surface:   #ffffff;  /* cards / panels pop clean */
-  --surface-2: #f1eee7;  /* hover / recessed */
-  --border:    #e7e3da;  /* hairlines */
-  --border-2:  #d8d3c7;  /* stronger edges */
-  --text:      #211e18;  /* warm near-black ink */
-  --text-soft: #322e26;
-  --muted:     #55504a;  /* body copy */
-  --muted-2:   #6e6a61;  /* secondary */
-  --dim:       #696459;  /* labels / meta: readable on every panel */
-  --dim-2:     #706a5f;  /* secondary labels, still AA contrast */
+  color-scheme: light;
 
-  /* Amber-gold — the glow of a lit indicator LED / warm solder flux.
-     --accent for fills, --accent-ink is the deep gold that hits AA
-     contrast for links and numerals on the light canvas, and
-     --on-accent is the dark ink that sits on a yellow fill (white
-     text fails on yellow). */
-  --accent:      #e6a817;
-  --accent-ink:  #7a5f0f;
-  --accent-soft: #f6ecd4;
-  --on-accent:   #241f10;
+  /* The palette. Every other colour below is one of these five or a
+     blend between them. */
+  --ink:    #070708;
+  --pine:   #0b2a1a;
+  --forest: #135c3a;
+  --leaf:   #2fa36a;
+  --mist:   #d8e6df;
 
-  /* Soft, warm-tinted elevation — friendlier than flat hairlines. */
-  --shadow-sm: 0 1px 2px rgba(50,38,22,0.05), 0 2px 6px rgba(50,38,22,0.05);
-  --shadow-md: 0 6px 22px rgba(50,38,22,0.09);
+  --bg:        var(--mist);
+  --surface:   #f3f8f5;  /* cards / panels */
+  --surface-2: #e5eeea;  /* hover: halfway between page and card */
+  --border:    #bdd1c6;  /* hairlines */
+  --border-2:  #98b7a7;  /* stronger edges */
+  --text:      var(--ink);
+  --text-soft: var(--pine);
+  --muted:     #2a4638;  /* body copy */
+  --muted-2:   #3e594b;  /* secondary */
+  --dim:       #456052;  /* labels / meta: readable on every panel */
+  --dim-2:     #486354;  /* secondary labels, still AA contrast */
+
+  /* --accent marks small signals (cursor, status dots, hover edges),
+     --accent-ink is the green used for text and links, and --fill /
+     --on-fill are the primary button and its label. */
+  --accent:      var(--leaf);
+  --accent-ink:  var(--forest);
+  --accent-soft: #bcdccb;
+  --fill:        var(--forest);
+  --fill-hover:  var(--pine);
+  --on-fill:     var(--mist);
+
+  /* Soft, green-tinted elevation. */
+  --shadow-sm: 0 1px 2px rgba(11,42,26,0.06), 0 2px 6px rgba(11,42,26,0.06);
+  --shadow-md: 0 6px 22px rgba(11,42,26,0.12);
 
   --radius:    8px;
   --radius-sm: 6px;
@@ -50,32 +59,32 @@
 }
 
 /* ---- Dark theme --------------------------------------------
-   A WARM dark (espresso charcoal, not cold black) so it stays part
-   of the same family — and the amber-gold accent glows against it.
+   Near-black page, pine cards, mist text, leaf-green accent.
    Applied when <html data-theme="dark"> is set (by the inline head
    script from saved choice or OS preference, and by the nav toggle).
    Only the tokens flip; every component rule reads them, so the whole
    site re-themes from here. */
 :root[data-theme="dark"] {
-  --bg:        #14120e;
-  --surface:   #1c1a15;
-  --surface-2: #24211a;
-  --border:    #2e2a22;
-  --border-2:  #3b362b;
-  --text:      #f4f1ea;
-  --text-soft: #e8e4da;
-  --muted:     #b8b2a4;
-  --muted-2:   #928d80;
-  --dim:       #9b9587;
-  --dim-2:     #928c7e;
+  color-scheme: dark;
 
-  /* Accent stays gold; the ink tone brightens so links/numerals read
-     on the dark canvas. The fill and on-accent are unchanged — the
-     yellow button looks right in both themes. */
-  --accent:      #e6a817;
-  --accent-ink:  #edc04a;
-  --accent-soft: #2a2413;
-  --on-accent:   #241f10;
+  --bg:        var(--ink);
+  --surface:   var(--pine);
+  --surface-2: #091b12;
+  --border:    #113f29;
+  --border-2:  var(--forest);
+  --text:      var(--mist);
+  --text-soft: #cbdad2;
+  --muted:     #afc0b8;
+  --muted-2:   #95a99f;
+  --dim:       #95a99f;
+  --dim-2:     #90a49a;
+
+  --accent:      var(--leaf);
+  --accent-ink:  var(--leaf);
+  --accent-soft: #0f4229;
+  --fill:        var(--leaf);
+  --fill-hover:  #51b081;
+  --on-fill:     var(--ink);
 
   --shadow-sm: 0 1px 2px rgba(0,0,0,0.4), 0 2px 6px rgba(0,0,0,0.35);
   --shadow-md: 0 8px 26px rgba(0,0,0,0.5);
@@ -97,7 +106,7 @@ html {
 body {
   background: var(--bg);
   color: var(--muted);
-  /* Body copy is proportional now (was monospace) — warmer, easier to read.
+  /* Body copy is proportional now (was monospace) — easier to read.
      Monospace is kept for the utility voice: labels, tags, nav, data, code. */
   font-family: var(--font-display);
   /* Body text tracks the root scale set on <html> above. */
@@ -131,10 +140,9 @@ a { color: inherit; text-decoration: none; }
   color: var(--text);
   border: 2px solid var(--accent-ink);
   border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-md);
   transform: translateY(calc(-100% - 1rem));
 }
-.skip-link:focus { transform: none; }
+.skip-link:focus { transform: none; box-shadow: var(--shadow-md); }
 
 /* ---- Layout ------------------------------------------------- */
 .wrap {
@@ -241,7 +249,7 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 
 .nav-links a::before { content: "cd\00a0"; color: var(--dim-2); }
 .nav-links a:hover { color: var(--text); background: var(--surface-2); }
 .nav-links a[aria-current="page"] { color: var(--accent-ink); }
-.nav-links a[aria-current="page"]::after { content: "_"; color: var(--accent); }
+.nav-links a[aria-current="page"]::after { content: "_"; color: var(--accent-ink); }
 
 /* Right-hand cluster: nav links + theme toggle + (mobile) menu button. */
 .nav-right { display: flex; align-items: center; gap: 0.75rem; }
@@ -364,10 +372,9 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 
   transition: border-color 0.2s var(--ease), background 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 .btn:hover { border-color: var(--accent); color: var(--accent-ink); transform: translateY(-1px); box-shadow: var(--shadow-md); }
-/* Primary call-to-action wears the gold — the one warm, inviting fill.
-   Dark ink on yellow (white text fails contrast on this fill). */
-.btn--solid { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-.btn--solid:hover { background: #f2b62e; border-color: #f2b62e; color: var(--on-accent); }
+/* Primary call-to-action: the one solid green fill on the page. */
+.btn--solid { background: var(--fill); color: var(--on-fill); border-color: var(--fill); }
+.btn--solid:hover { background: var(--fill-hover); border-color: var(--fill-hover); color: var(--on-fill); }
 .btn .arrow { transition: transform 0.2s var(--ease); }
 .btn:hover .arrow { transform: translate(2px, -2px); }
 
@@ -436,7 +443,7 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 
   content: "→";
   display: inline-block;
   margin-left: 0.5ch;
-  color: var(--accent);
+  color: var(--accent-ink);
   opacity: 0;
   transform: translateX(-4px);
   transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
@@ -495,13 +502,13 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 
 .status[data-status="In progress"]::before,
 .status[data-status="Prototype"]::before {
   background: var(--accent);
-  box-shadow: 0 0 0 0 rgba(230,168,23,0.5);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent);
   animation: pulse 2.2s infinite;
 }
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(230,168,23,0.45); }
-  70% { box-shadow: 0 0 0 5px rgba(230,168,23,0); }
-  100% { box-shadow: 0 0 0 0 rgba(230,168,23,0); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+  70% { box-shadow: 0 0 0 5px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
 }
 
 @media (max-width: 640px) {
@@ -550,7 +557,7 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 
 .prose a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 .prose a:hover { text-decoration-color: var(--accent); }
 .prose a.btn { text-decoration: none; }
-.prose a.btn--solid { color: var(--on-accent); }
+.prose a.btn--solid { color: var(--on-fill); }
 
 .check-list { list-style: none; padding: 0; }
 .check-list li { position: relative; padding-left: 1.5rem; margin-bottom: 0.6rem; color: var(--muted); }
@@ -646,7 +653,7 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-  background: #000;
+  background: var(--ink);
   box-shadow: var(--shadow-md);
   margin-bottom: 2.5rem;
 }

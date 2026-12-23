@@ -1,8 +1,9 @@
 # Portfolio — Electronic Engineer
 
 Emin Erkan Yıldırım's static engineering portfolio, hosted on GitHub Pages.
-It keeps the existing Warm Bench palette, Space Grotesk / JetBrains Mono typography,
-and light/dark themes. Plain HTML/CSS/JavaScript; no framework or npm dependencies.
+It uses a five-colour green palette (`#070708`, `#0B2A1A`, `#135C3A`, `#2FA36A`, `#D8E6DF`),
+Space Grotesk / JetBrains Mono typography, and light/dark themes. Plain
+HTML/CSS/JavaScript; no framework or npm dependencies.
 
 Pages are generated ahead of time with a small Node script. Project descriptions,
 resume entries, navigation and contact details are readable without JavaScript.
